@@ -1,0 +1,20 @@
+name: PL-1703 contrast-go PATH spike
+on:
+  push:
+    branches: [pl-1703-path-spike]
+  workflow_dispatch:
+jobs:
+  spike:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - run: go run github.com/contrast-security-oss/contrast-go-installer@latest latest
+      - run: command -v contrast-go
+      - run: contrast-go build ./...
