@@ -61,5 +61,6 @@ jobs:
           go-version: ${{ matrix.go-version }}
       - name: Checkout code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - run: go run github.com/contrast-security-oss/contrast-go-installer@latest latest
       - name: Build
-        run: go build ./...
+        run: contrast-go build ./...
