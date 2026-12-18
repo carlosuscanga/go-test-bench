@@ -8,4 +8,9 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.27"
-      - run: go build -o go-test-bench ./cmd/std
+      - shell: bash
+        run: |
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          env -u GOOS -u GOARCH go run github.com/contrast-security-oss/contrast-go-installer@latest latest
+      - run: contrast-go build -o go-test-bench ./cmd/std
