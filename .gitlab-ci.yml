@@ -1,0 +1,4 @@
+build:
+  image: golang:1.27
+  script:
+    - go build -o go-test-bench ./cmd/std
